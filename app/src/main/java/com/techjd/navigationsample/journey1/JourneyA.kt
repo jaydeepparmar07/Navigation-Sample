@@ -120,7 +120,6 @@ fun AccountOpeningRoot(
                         journeyNavController.navigate(com.techjd.navigationsample.journey1.flowB.ScreenB)
                     },
                     onNavigateToNextFeature = {
-//                        journeyNavController.navigate(ScreenC)
                         val idx = steps.indexOf(FlowBRoute)
                         if (idx + 1 >= steps.size) {
                             onComplete()
