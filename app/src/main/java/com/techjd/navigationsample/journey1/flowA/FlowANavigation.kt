@@ -3,7 +3,6 @@ package com.techjd.navigationsample.journey1.flowA
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import com.techjd.navigationsample.navigation.Route
 import kotlinx.serialization.Serializable
 
 @Serializable

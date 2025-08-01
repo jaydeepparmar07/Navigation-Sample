@@ -5,7 +5,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.techjd.navigationsample.journey1.flowA.FlowARoute
 import com.techjd.navigationsample.journey1.flowA.ScreenC
-import com.techjd.navigationsample.navigation.Route
 import kotlinx.serialization.Serializable
 
 @Serializable

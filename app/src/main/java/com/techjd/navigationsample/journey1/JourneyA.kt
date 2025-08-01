@@ -32,7 +32,6 @@ import com.techjd.navigationsample.journey1.flowA.getFlow1
 import com.techjd.navigationsample.journey1.flowB.FlowBRoute
 import com.techjd.navigationsample.journey1.flowB.flowBNavigation
 import com.techjd.navigationsample.journey1.flowB.getFlow2
-import com.techjd.navigationsample.navigation.Route
 import kotlin.reflect.KClass
 
 val steps = listOf(
