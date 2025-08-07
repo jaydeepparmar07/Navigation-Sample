@@ -25,21 +25,24 @@ fun registerClient1Journeys() {
                 Feature1Routes.start(
                     userType = UserType.PRIMARY_APPLICANT.name,
                     title = "User Details"
-                )
+                ),
+                "User Details"
             ),
             JourneyStep(
                 Feature2Entry(),
                 startEntry = Feature2Routes.start(
                     userType = UserType.PRIMARY_APPLICANT.name,
                     title = "Document Upload"
-                )
+                ),
+                "Document Upload"
             ),
             JourneyStep(
                 Feature1Entry(),
                 Feature1Routes.start(
                     userType = UserType.JOINT_OWNER.name,
                     title = "User Details"
-                )
+                ),
+                "Joint Owner"
             ),
         ),
         onCompleteRouteProvider = { "home" } // you can make this dynamic later

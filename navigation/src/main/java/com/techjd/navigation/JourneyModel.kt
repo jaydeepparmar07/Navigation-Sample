@@ -4,7 +4,8 @@ package com.techjd.navigation
 
 data class JourneyStep(
     val entry: FeatureEntry,
-    val startEntry: String
+    val startEntry: String,
+    val displayName: String
 )
 
 data class JourneyDefinition(
