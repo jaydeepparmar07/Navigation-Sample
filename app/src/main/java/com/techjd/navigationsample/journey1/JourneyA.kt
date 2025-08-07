@@ -35,8 +35,8 @@ import com.techjd.navigationsample.journey1.flowB.getFlow2
 import kotlin.reflect.KClass
 
 val steps = listOf(
-    FlowBRoute,
     FlowARoute,
+    FlowBRoute,
 )
 
 val routeToSteps: Map<String, List<String?>> = steps.associate { flowRoute ->
