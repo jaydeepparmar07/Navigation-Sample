@@ -21,3 +21,11 @@ dependencyResolutionManagement {
 
 rootProject.name = "Navigation Sample"
 include(":app")
+include(":client1")
+include(":client2")
+include(":client3")
+include(":feature1")
+include(":feature2")
+include(":feature3")
+include(":navigation")
+include(":journey1")

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/README.md">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/README.md" />
+              <option name="updatedContent" value="# Navigation in This Android Project&#10;&#10;This project uses Jetpack Navigation, a component of Android Jetpack, to manage navigation between screens (fragments or activities).&#10;&#10;## How Navigation Works&#10;- **Navigation Graphs**: Navigation paths and destinations are defined in XML files called navigation graphs. These graphs specify how users can move between different screens.&#10;- **NavController &amp; NavHostFragment**: The app uses NavController to handle navigation actions and NavHostFragment to host navigation destinations.&#10;- **Safe Args**: Arguments can be safely passed between destinations using the Safe Args plugin, ensuring type safety.&#10;- **Back Stack Management**: Jetpack Navigation automatically manages the back stack, handling up and back actions correctly.&#10;- **Deep Linking**: The navigation component supports deep linking, allowing users to navigate directly to specific screens from external sources.&#10;&#10;## Build Artifacts&#10;- The `navigation_json` folder in the build directory contains processed navigation graph data generated during the build process.&#10;&#10;## Getting Started&#10;1. **Define Navigation Graphs**: Add navigation XML files in `res/navigation`.&#10;2. **Set Up NavHostFragment**: Include a NavHostFragment in your main activity layout.&#10;3. **Trigger Navigation**: Use NavController in your code to navigate between destinations.&#10;&#10;For more details, see the [Jetpack Navigation documentation](https://developer.android.com/guide/navigation).&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
