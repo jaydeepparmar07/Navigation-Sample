@@ -2,8 +2,10 @@ package com.techjd.client1
 
 import com.techjd.feature1.Feature1Config
 import com.techjd.feature1.Feature1Entry
+import com.techjd.feature1.Feature1Routes
 import com.techjd.feature2.Feature2Config
 import com.techjd.feature2.Feature2Entry
+import com.techjd.feature2.Feature2Routes
 import com.techjd.feature3.Feature3Config
 import com.techjd.feature3.Feature3Entry
 import com.techjd.navigation.JourneyDefinition
@@ -16,32 +18,31 @@ import com.techjd.navigation.UserType
  */
 fun registerClient1Journeys() {
     val journey = JourneyDefinition(
-        id = "account_opening",
+        id = "journey_1",
         steps = listOf(
             JourneyStep(
                 Feature1Entry(),
-                Feature1Config(
-                    title = "Algebrik — User Info",
-                    userType = UserType.PRIMARY_APPLICANT
-                )
-            ),
-            JourneyStep(
-                Feature3Entry(),
-                Feature3Config(title = "Algebrik — Selfie", userType = UserType.PRIMARY_APPLICANT)
-            ),
-            JourneyStep(
-                Feature1Entry(),
-                Feature1Config(
-                    title = "Algebrik — User Info",
-                    userType = UserType.JOINT_OWNER
+                Feature1Routes.start(
+                    userType = UserType.PRIMARY_APPLICANT.name,
+                    title = "User Details"
                 )
             ),
             JourneyStep(
                 Feature2Entry(),
-                Feature2Config(title = "Algebrik - Document", userType = UserType.PRIMARY_APPLICANT)
-            )
+                startEntry = Feature2Routes.start(
+                    userType = UserType.PRIMARY_APPLICANT.name,
+                    title = "Document Upload"
+                )
+            ),
+            JourneyStep(
+                Feature1Entry(),
+                Feature1Routes.start(
+                    userType = UserType.JOINT_OWNER.name,
+                    title = "User Details"
+                )
+            ),
         ),
-        onCompleteRouteProvider = { "home" }
+        onCompleteRouteProvider = { "home" } // you can make this dynamic later
     )
     JourneyRegistry.register(journey)
 }

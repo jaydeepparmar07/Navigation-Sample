@@ -9,7 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -32,31 +37,32 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     val navController = rememberNavController()
 
-                    val journey = remember { JourneyRegistry.get("account_opening") }
+                    val journey = remember { JourneyRegistry.get("journey_1") }
                     val navigator = remember { JourneyNavigator(navController, journey) }
 
-                    Log.d("Journey1", "onCreate: ${journey.steps.forEach {
-                        Log.d("Hello", "onCreate: ${it.config}")
-                    }}")
-
                     NavHost(
-                        navController = navController,
                         modifier = Modifier
                             .padding(innerPadding)
                             .fillMaxSize(),
-                        startDestination = journey.steps.first().entry.route
+                        navController = navController,
+                        startDestination = "dummy"
                     ) {
-                        journey.steps.forEach { step ->
-                            @Suppress("UNCHECKED_CAST")
-                            (step.entry as FeatureEntry<Any>).register(
-                                builder = this,
-                                navController = navController,
-                                config = step.config as Any,
-                                onStepComplete = { navigator.next() }
-                            )
+                        composable("dummy") {
+                            LaunchedEffect(Unit) { navigator.start() }
                         }
 
-                        composable("home") { Text("🎉 Journey Complete → Home") }
+                        journey.steps
+                            .map { it.entry }
+                            .distinctBy { it.route }
+                            .forEach { entry ->
+                                entry.register(
+                                    builder = this,
+                                    navController = navController,
+                                    onStepComplete = { navigator.next() }
+                                )
+                            }
+
+                        composable("home") { Text("Journey Complete → Home") }
                     }
                 }
             }

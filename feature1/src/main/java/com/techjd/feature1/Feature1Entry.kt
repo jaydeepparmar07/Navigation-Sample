@@ -1,9 +1,14 @@
 package com.techjd.feature1
 
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.techjd.navigation.FeatureEntry
 
 /**
@@ -13,83 +18,52 @@ import com.techjd.navigation.FeatureEntry
 
 // feature1/src/androidMain/kotlin/com/example/feature1/Feature1Entry.kt
 import androidx.navigation.navigation
+import com.techjd.navigation.UserType
 
-class Feature1Entry : FeatureEntry<Feature1Config> {
-    override val route: String
-        get() = Feature1Routes.Graph
+class Feature1Entry : FeatureEntry {
+    override val route: String = Feature1Routes.Graph
 
     override fun register(
         builder: NavGraphBuilder,
         navController: NavHostController,
-        config: Feature1Config,
         onStepComplete: () -> Unit
     ) {
-        builder.navigation(
-            startDestination = Feature1Routes.Step1,
-            route = Feature1Routes.Graph
-        ) {
-            composable(Feature1Routes.Step1) {
-                Feature1ScreenStep1(
-                    config = config,
-                    onNext = { navController.navigate(Feature1Routes.Step2) }
-                )
+        val args = listOf(
+            navArgument("userType") { type = NavType.StringType },
+            navArgument("title") { type = NavType.StringType; defaultValue = "User Details" }
+        )
+
+        builder.navigation(startDestination = Feature1Routes.Step1, route = Feature1Routes.Graph) {
+            composable(Feature1Routes.Step1, arguments = args) { be ->
+                val vm: F1StepVm = viewModel()
+                val type = UserType.valueOf(be.arguments!!.getString("userType")!!)
+                val title = be.arguments!!.getString("title")!!
+                F1Step1(title, type, onNext = {
+                    navController.navigate(Feature1Routes.step2(type.name, title))
+                })
             }
-            composable(Feature1Routes.Step2) {
-                Feature1ScreenStep2(
-                    config = config,
+            composable(Feature1Routes.Step2, arguments = args) { be ->
+                val vm: F1StepVm = viewModel()
+                val type = UserType.valueOf(be.arguments!!.getString("userType")!!)
+                val title = be.arguments!!.getString("title")!!
+                F1Step2(
+                    title, type,
                     onBack = { navController.popBackStack() },
-                    onNext = { navController.navigate(Feature1Routes.Step3) }
+                    onNext = { navController.navigate(Feature1Routes.step3(type.name, title)) }
                 )
             }
-            composable(Feature1Routes.Step3) {
-                Feature1ScreenStep3(
-                    config = config,
+            composable(Feature1Routes.Step3, arguments = args) { be ->
+                val vm: F1StepVm = viewModel()
+                val type = UserType.valueOf(be.arguments!!.getString("userType")!!)
+                val title = be.arguments!!.getString("title")!!
+                F1Step3(
+                    title, type,
                     onBack = { navController.popBackStack() },
                     onFinish = onStepComplete
                 )
             }
         }
     }
-
 }
 
-
-//class Feature1Entry : FeatureEntry<Feature1Config> {
-//    override val route: String = "feature1"
-//
-//    override fun NavGraphBuilder.register(
-//        navController: NavHostController,
-//        config: Feature1Config,
-//        onStepComplete: () -> Unit
-//    ) {
-////        // Nested graph owned by the feature
-////        navigation(
-////            startDestination = Feature1Routes.Step1,
-////            route = Feature1Routes.Graph
-////        ) {
-////            composable(Feature1Routes.Step1) {
-////                Feature1ScreenStep1(
-////                    config = config,
-////                    onNext = { navController.navigate(Feature1Routes.Step2) }
-////                )
-////            }
-////            composable(Feature1Routes.Step2) {
-////                Feature1ScreenStep2(
-////                    config = config,
-////                    onNext = { navController.navigate(Feature1Routes.Review) },
-////                    onBack = { navController.popBackStack() }
-////                )
-////            }
-////            composable(Feature1Routes.Review) {
-////                Feature1ScreenReview(
-////                    config = config,
-////                    onBack = { navController.popBackStack() },
-////                    onFinish = {
-////                        // Feature finished → hand control back to journey
-////                        onStepComplete()
-////                    }
-////                )
-////            }
-////        }
-//    }
-//}
+class F1StepVm(private val handle: SavedStateHandle) : ViewModel()

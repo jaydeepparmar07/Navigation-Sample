@@ -11,19 +11,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import com.techjd.navigation.UserType
+
+
 @Composable
-fun Feature3ScreenStep1(config: Feature3Config, onNext: () -> Unit) {
+fun F3Step1(title: String, type: UserType, onNext: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Text("Feature3 - Step 1 (${config.title})")
+        Text("Feature3 • Step 1")
+        Text("Title: $title")
+        Text("UserType: $type")
         Spacer(Modifier.height(16.dp))
         Button(onClick = onNext) { Text("Next → Step 2") }
     }
 }
 
 @Composable
-fun Feature3ScreenStep2(config: Feature3Config, onBack: () -> Unit, onFinish: () -> Unit) {
+fun F3Step2(title: String, type: UserType, onBack: () -> Unit, onFinish: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(20.dp)) {
-        Text("Feature3 - Step 2 (${config.title})")
+        Text("Feature3 • Step 2")
+        Text("Title: $title")
+        Text("UserType: $type")
         Spacer(Modifier.height(16.dp))
         Button(onClick = onBack) { Text("← Back") }
         Spacer(Modifier.height(8.dp))

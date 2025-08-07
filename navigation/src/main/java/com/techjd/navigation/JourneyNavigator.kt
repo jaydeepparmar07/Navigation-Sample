@@ -12,18 +12,18 @@ class JourneyNavigator(
     private var currentIndex = 0
 
     fun start() {
-        navController.navigate(journey.steps.first().entry.route)
+        navController.navigate(journey.steps.first().startEntry)
     }
 
     fun next() {
         currentIndex++
         if (currentIndex < journey.steps.size) {
-            navController.navigate(journey.steps[currentIndex].entry.route)
+            navController.navigate(journey.steps[currentIndex].startEntry)
         } else {
             journey.onCompleteRouteProvider?.invoke()?.let { route ->
                 navController.navigate(route) {
-                    popUpTo(0) { inclusive = true } // clears everything in the backstack
-                    launchSingleTop = true          // avoid multiple copies of 'route'
+                    popUpTo(0) { inclusive = true }
+                    launchSingleTop = true
                 }
             }
         }
